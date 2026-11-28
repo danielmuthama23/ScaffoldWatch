@@ -1,0 +1,6 @@
+# ILLUSTRATIVE, NOT A MEASURED SPECTRUM.
+# m/z values are the isotonitazene ions listed in the CFSRE nitazene datasheet;
+# the intensities are made up for the demonstration. precursor 411.2391
+107.0486 45
+100.1109 100
+72.0809 30

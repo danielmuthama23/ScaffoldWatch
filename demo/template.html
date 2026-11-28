@@ -1,0 +1,304 @@
+<title>ScaffoldWatch</title>
+<style>
+/* Layout: input bench left, instrument readout right; benchmark and cores below. One column on phones. */
+:root{--bg:#f2f5f6;--panel:#fff;--ink:#12232b;--mute:#55666e;--line:#d5dee2;--accent:#0f6b66;
+--s1:#2a78d6;--s2:#d9622b;--s3:#12926a;--warn-bg:#fff3d6;--warn:#8a5a00;--calm-bg:#e8eef1;
+--head:"Space Grotesk",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e171b;--panel:#152227;--ink:#e6eff2;--mute:#9bb0b8;--line:#2a3d45;--accent:#5cc8c0;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--warn-bg:#3a2c08;--warn:#ffd270;--calm-bg:#1d2d33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e171b;--panel:#152227;--ink:#e6eff2;--mute:#9bb0b8;--line:#2a3d45;--accent:#5cc8c0;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--warn-bg:#3a2c08;--warn:#ffd270;--calm-bg:#1d2d33;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px;margin:0}
+main{max-width:1080px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--head);margin:0;text-wrap:balance}
+h1{font-size:2rem;letter-spacing:-.01em}h2{font-size:1.15rem}h3{font-size:1rem}
+p{margin:0;max-width:68ch}.mute{color:var(--mute)}
+.bench{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.bench{grid-template-columns:minmax(0,1fr)}}
+section,.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:12px;min-width:0}
+label{font-size:.8rem;font-weight:600;color:var(--mute);display:grid;gap:4px}
+select,input,textarea,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px;width:100%;min-width:0}
+textarea{font:13px/1.45 var(--mono);height:180px;resize:vertical}
+label.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;color:var(--ink);font-size:.9rem}
+label.check input{width:auto;margin-top:4px}
+button{background:var(--accent);color:var(--panel);border-color:var(--accent);font-weight:600;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.verdict{border-radius:4px;padding:12px 14px;background:var(--calm-bg);font:600 1.2rem var(--head)}
+.verdict.flag{background:var(--warn-bg);color:var(--warn)}
+.verdict small{display:block;font:400 .85rem var(--body);color:var(--ink)}
+ul{margin:0;padding-left:18px}li{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem}
+.key{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
+#tip{min-height:1.5em;font:13px var(--mono);color:var(--mute)}
+pre{margin:0;white-space:pre-wrap;font:14px/1.55 var(--body);border-top:1px solid var(--line);padding-top:12px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.8rem;color:var(--mute)}
+.cores{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cores div{background:#fff;border-radius:4px;padding:4px;min-width:0}
+/* Analyst */
+.analyst .row,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>button,.row>label.check{width:auto}
+button.ghost{background:transparent;color:var(--accent);border-color:var(--line)}
+button:disabled{opacity:.55;cursor:default}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{width:auto;background:transparent;color:var(--mute);border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 12px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+[role="tabpanel"],#tableview,#analysisview,#thread,.answer,.tableblock,.turn,.pending,.spec{display:grid;gap:12px;min-width:0}
+#thread{gap:20px}
+.small{font-size:.8rem;overflow-wrap:anywhere}
+.scroll.tall{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:4px}
+.tableblock table{font-size:.85rem}.tableblock th,.tableblock td{padding:6px 12px}
+.tableblock th{position:sticky;top:0;background:var(--panel)}
+td.n{text-align:right}
+.chart{margin:0;display:grid;gap:8px;min-width:0}
+figcaption{font:600 1rem var(--head)}
+.axis{font-size:.8rem;color:var(--mute)}
+.bars{display:grid;gap:6px}
+.barrow{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:10px;align-items:center}
+@media (max-width:560px){.barrow{grid-template-columns:minmax(0,1fr);gap:2px}}
+.barname{font-size:.82rem;overflow-wrap:anywhere}
+.barstack{display:grid;gap:2px;min-width:0}
+.barline{display:grid;grid-template-columns:minmax(0,1fr) 3.6rem;gap:8px;align-items:center}
+.track{height:12px;border-left:1px solid var(--mute)}
+.bar{display:block;height:100%;border-radius:0 4px 4px 0}
+.s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}
+.barvalue{font:12px var(--mono);font-variant-numeric:tabular-nums}
+.answer{border:1px solid var(--line);border-radius:6px;padding:14px}
+.badge{justify-self:start;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:3px;background:var(--calm-bg)}
+.badge.refused,.warning{background:var(--warn-bg);color:var(--warn)}
+.warning{border-radius:4px;padding:8px 12px;font-size:.9rem}
+.prose{display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}.prose p{white-space:pre-wrap}.prose li{font:inherit}
+.asked{font:600 1rem var(--head)}
+.draft,.passage p{white-space:pre-wrap;overflow-wrap:anywhere}
+.passage{border-top:1px solid var(--line);padding-block:10px;display:grid;gap:6px;font-size:.88rem}
+summary{cursor:pointer;font-weight:600}
+details>.tableblock{margin-top:12px}
+#question{flex:1 1 220px;width:auto}
+#chips button{font-weight:400;font-size:.85rem}
+</style>
+<main>
+<header>
+<h1>ScaffoldWatch</h1>
+<p>Screens a tandem mass spectrum for signs of three synthetic opioid families: fentanyls, nitazenes and orphines. It is a research prototype. A flag is a lead for a lab to confirm, and no flag never means a sample is safe. Screen a spectrum, then use the analyst below for tables, charts, further analysis and questions.</p>
+</header>
+<div class="bench">
+<section aria-label="Sample">
+<h2>Sample</h2>
+<label for="ex">Example<select id="ex"></select></label>
+<p id="note" class="mute"></p>
+<label for="mz">Precursor m/z, [M+H]+<input id="mz" inputmode="decimal"></label>
+<label for="pk">Fragment peaks, one “m/z intensity” per line<textarea id="pk" spellcheck="false"></textarea></label>
+<label class="check" for="ho"><input type="checkbox" id="ho"><span id="holabel">Hide this compound from the library</span></label>
+<label for="aud">Write the alert for<select id="aud"><option value="public">The public</option><option value="outreach">Outreach workers</option><option value="clinician">Clinicians</option></select></label>
+<button id="go" type="button">Screen spectrum</button>
+</section>
+<section aria-label="Result" aria-live="polite">
+<div id="verdict" class="verdict"></div>
+<div id="findings"></div>
+<div class="legend"><span><span class="key" style="background:var(--s1)"></span>Your sample (up)</span><span id="reflegend"><span class="key" style="background:var(--s2)"></span><span id="refname"></span></span></div>
+<svg id="plot" viewBox="0 0 700 320" role="img" aria-label="Mirror plot of the sample spectrum and the closest reference spectrum"></svg>
+<div id="tip">Point at or tap a peak to read it.</div>
+<pre id="alert"></pre>
+<p class="mute" id="disc"></p>
+</section>
+</div>
+<section class="analyst" aria-labelledby="analyst-title">
+<h2 id="analyst-title">Analyst</h2>
+<p id="current" class="mute" role="status"></p>
+<p id="noai" class="mute small">Tables, charts and analysis here are built by code in your browser from the project data. No AI model is used.</p>
+<div id="aibox" hidden>
+<label class="check" for="useai"><input type="checkbox" id="useai"><span><b>Answer with Claude</b> (applies to Further analysis and Ask questions). This sends your question and any tables it reads, including sample peaks, to Claude and uses your Claude usage. When off, no AI model is used. The Python app in the project connects to OpenAI instead.</span></label>
+</div>
+<div class="tabs" role="tablist" aria-label="Analyst views">
+<button type="button" role="tab" id="tab-tables" aria-controls="view-tables">Tables and charts</button>
+<button type="button" role="tab" id="tab-analysis" aria-controls="view-analysis">Further analysis</button>
+<button type="button" role="tab" id="tab-ask" aria-controls="view-ask">Ask questions</button>
+</div>
+<div role="tabpanel" id="view-tables" aria-labelledby="tab-tables">
+<label for="which">Table<select id="which"></select></label>
+<div id="tableview"></div>
+</div>
+<div role="tabpanel" id="view-analysis" aria-labelledby="tab-analysis" hidden>
+<div class="row"><button type="button" id="analyse">Analyse this result</button></div>
+<div id="analysisview" aria-live="polite"></div>
+</div>
+<div role="tabpanel" id="view-ask" aria-labelledby="tab-ask" hidden>
+<div class="row" id="chips">
+<button type="button" class="ghost" data-q="Why was this sample flagged or not?">Why was it flagged or not?</button>
+<button type="button" class="ghost" data-q="Chart how close it is to each reference">Chart the closest references</button>
+<button type="button" class="ghost" data-q="How reliable is this result? Show a table">How reliable is this?</button>
+<button type="button" class="ghost" data-q="What should I do next?">What should I do next?</button>
+</div>
+<form id="askform" class="row"><input id="question" maxlength="2000" aria-label="Your question" placeholder="Ask about this result, the tests or the project"><button type="submit" id="send">Ask</button><button type="button" class="ghost" id="clear">Clear</button></form>
+<div id="thread" aria-live="polite"></div>
+</div>
+</section>
+<section>
+<h2>How well it works</h2>
+<p>Tested on public MassBank spectra from compounds held back from rule design: <b id="npos"></b> fentanyl-class spectra from <b id="ncomp"></b> compounds and <b id="nneg"></b> spectra of other substances. Each opioid was searched with its own reference spectra removed.</p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Fentanyls found</th><th>Other substances wrongly flagged</th></tr></thead><tbody id="bench"></tbody></table></div>
+<p class="mute">Nitazenes and orphines have no spectra in this library, so their detection rate is untested. Spectra from one compound are not independent, and eight test compounds is a small set.</p>
+</section>
+<section>
+<h2>The shared cores</h2>
+<p>Highlighted atoms are the part of each known structure that defines its family. Chemists change the edges; the structure lookup keys on the core.</p>
+<div class="cores">__CORES__</div>
+</section>
+</main>
+<script id="engine">
+const SW = (() => {
+const D = __DATA__;
+const C = D.const;
+function build(precursor, peaks) {
+  precursor = Number(precursor);
+  if (!Number.isFinite(precursor) || precursor <= 0) throw new Error("Enter the precursor m/z as a positive number.");
+  const clean = peaks.filter(p => Number.isFinite(p[0]) && Number.isFinite(p[1]) && p[0] > 0 && p[1] > 0);
+  if (!clean.length) throw new Error("Add at least one peak with a positive m/z and intensity.");
+  const top = clean.reduce((a, p) => Math.max(a, p[1]), 0);
+  const kept = clean.filter(p => p[1] / top >= C.minRel).map(p => [p[0], p[1] / top]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  return {precursor, peaks: kept};
+}
+function parse(text) {
+  const out = [];
+  text.split(/\r?\n/).forEach((raw, i) => {
+    const line = raw.split("#")[0].replace(/,/g, " ").trim();
+    if (!line) return;
+    const p = line.split(/\s+/);
+    if (p.length < 2 || !Number.isFinite(Number(p[0])) || !Number.isFinite(Number(p[1]))) throw new Error(`Line ${i + 1} needs two numbers: m/z and intensity.`);
+    out.push([Number(p[0]), Number(p[1])]);
+  });
+  return out;
+}
+const frags = s => s.peaks.filter(p => Math.abs(p[0] - s.precursor) > 1.5).map(p => [p[0], Math.sqrt(p[1])]);
+function cosine(a, b) {
+  const pa = frags(a), pb = frags(b);
+  if (!pa.length || !pb.length) return [0, 0];
+  const shift = a.precursor - b.precursor, c = [];
+  pa.forEach(([ma, wa], i) => pb.forEach(([mb, wb], j) => {
+    if (Math.abs(ma - mb) <= C.tol || Math.abs(ma - mb - shift) <= C.tol) c.push([wa * wb, i, j]);
+  }));
+  c.sort((x, y) => y[0] - x[0] || y[1] - x[1] || y[2] - x[2]);
+  const ua = new Set(), ub = new Set(); let total = 0;
+  for (const [v, i, j] of c) if (!ua.has(i) && !ub.has(j)) { ua.add(i); ub.add(j); total += v; }
+  const norm = l => Math.sqrt(l.reduce((t, p) => t + p[1] * p[1], 0));
+  return [Math.min(total / (norm(pa) * norm(pb)), 1), ua.size];
+}
+const library = D.library.map(r => ({...r, spec: build(r.precursor, r.peaks)}));
+function neighbours(q, holdOut) {
+  const hidden = new Set(library.filter(r => holdOut && r.name.toLowerCase() === holdOut.toLowerCase()).map(r => r.compound_key));
+  const best = new Map();
+  for (const r of library) {
+    if (hidden.has(r.compound_key)) continue;
+    const [score, n] = cosine(q, r.spec);
+    if (score >= C.minScore && n >= C.minMatches && (!best.has(r.compound_key) || score > best.get(r.compound_key).score))
+      best.set(r.compound_key, {score, n, r});
+  }
+  return [...best.values()].sort((a, b) => b.score - a.score).slice(0, 3);
+}
+function screen(s) {
+  if (s.precursor < C.window[0] || s.precursor > C.window[1]) return [];
+  const f = frags(s).map(p => p[0]), losses = f.map(m => s.precursor - m);
+  const has = (list, t) => list.some(v => Math.abs(v - t) <= C.ruleTol);
+  const pick = (dict, label) => dict.filter(([m]) => has(f, m)).map(([m, n]) => `${label} ${m} (${n})`);
+  const out = [];
+  const am = pick(D.nitazene.amine, "amine ion"), bz = pick(D.nitazene.benzyl, "benzyl ion");
+  if (am.length && bz.length) out.push({cls: "nitazene", evidence: [...am, ...bz]});
+  const ions = D.fentanyl.ions.filter(m => has(f, m)), nls = D.fentanyl.losses.filter(m => has(losses, m));
+  if ((ions.includes(188.1434) && ions.includes(105.0699)) || (nls.length && ions.length >= 2))
+    out.push({cls: "fentanyl", evidence: [...ions.map(m => `product ion ${m}`), ...nls.map(m => `neutral loss ${m}`)]});
+  const co = pick(D.orphine.core, "core ion"), ha = pick(D.orphine.halo, "halobenzyl ion");
+  if (co.length && ha.length) out.push({cls: "orphine", evidence: [...co, ...ha]});
+  return out;
+}
+function analyze(precursor, peaks, audience = "public", holdOut = null) {
+  const s = build(precursor, peaks), map = new Map();
+  for (const f of screen(s)) map.set(f.cls, {cls: f.cls, ions: true, similar: false, evidence: f.evidence, neighbours: []});
+  const near = neighbours(s, holdOut);
+  for (const h of near) {
+    const k = h.r.class;
+    if (!map.has(k)) map.set(k, {cls: k, ions: false, similar: false, evidence: [], neighbours: []});
+    map.get(k).similar = true; map.get(k).neighbours.push(h);
+  }
+  const findings = [...map.values()].sort((a, b) => (b.ions + b.similar) - (a.ions + a.similar));
+  const lead = findings.length ? D.lead[audience].replace("{classes}", findings.map(f => f.cls).join(" / ")) : D.noSignal;
+  return {spectrum: s, findings, nearest: near[0] || null, alert: `${lead}\n\n${D.overdose}\n\n${D.help}`};
+}
+return {analyze, parse, cosine, library, data: D};
+})();
+if (typeof module !== "undefined") module.exports = SW;
+</script>
+<script>
+(() => {
+const D = SW.data, $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+D.examples.forEach((e, i) => $("ex").add(new Option(e.title, i)));
+let current;
+function load() {
+  current = D.examples[$("ex").value];
+  $("mz").value = current.precursor; $("pk").value = current.peaks; $("note").textContent = current.note;
+  $("ho").disabled = !current.compound; $("ho").checked = !!current.compound && current.holdOut;
+  $("holabel").textContent = current.compound ? `Hide ${current.compound} from the library, as if never seen` : "Hide this compound from the library (examples only)";
+  run();
+}
+function el(tag, attrs, text) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; $("plot").appendChild(n); return n; }
+function plot(q, ref) {
+  $("plot").textContent = "";
+  const all = q.peaks.concat(ref ? ref.r.spec.peaks : []), max = Math.max(...all.map(p => p[0]), q.precursor) * 1.05;
+  const X = m => 40 + m / max * 645, mid = ref ? 150 : 270, H = ref ? 125 : 240;
+  for (let t = 0; t <= max; t += 50) { el("line", {x1: X(t), x2: X(t), y1: 15, y2: 290, stroke: "var(--line)"}); el("text", {x: X(t), y: 308, "text-anchor": "middle", "font-size": 12, fill: "var(--mute)"}, t); }
+  el("line", {x1: 40, x2: 685, y1: mid, y2: mid, stroke: "var(--mute)"});
+  el("text", {x: 685, y: 319, "text-anchor": "end", "font-size": 11, fill: "var(--mute)"}, "m/z");
+  el("text", {x: 4, y: mid - H + 6, "font-size": 11, fill: "var(--mute)"}, "100%");
+  const stick = (p, dir, color, who) => {
+    const y = mid - dir * p[1] * H;
+    el("line", {x1: X(p[0]), x2: X(p[0]), y1: mid, y2: y, stroke: color, "stroke-width": 2});
+    const hit = el("rect", {x: X(p[0]) - 6, y: Math.min(mid, y) - 6, width: 12, height: Math.abs(mid - y) + 12, fill: "transparent"});
+    const show = () => $("tip").textContent = `${who}: m/z ${p[0].toFixed(4)}, ${(p[1] * 100).toFixed(1)}% of base peak`;
+    hit.addEventListener("pointerenter", show); hit.addEventListener("click", show);
+  };
+  q.peaks.forEach(p => stick(p, 1, "var(--s1)", "Sample"));
+  if (ref) ref.r.spec.peaks.forEach(p => stick(p, -1, "var(--s2)", ref.r.name));
+  [...q.peaks].sort((a, b) => b[1] - a[1]).slice(0, 3).forEach(p => el("text", {x: X(p[0]), y: mid - p[1] * H - 4, "text-anchor": "middle", "font-size": 11, fill: "var(--ink)"}, p[0].toFixed(1)));
+  $("reflegend").hidden = !ref; if (ref) $("refname").textContent = `Closest reference: ${ref.r.name} (down), score ${ref.score.toFixed(2)}`;
+}
+function announce(detail) { if (detail) window.swLast = detail; document.dispatchEvent(new CustomEvent("sw:screened", {detail})); }
+function run() {
+  const v = $("verdict"), box = $("findings"); box.textContent = "";
+  try {
+    const hold = $("ho").checked ? current.compound : null;
+    const r = SW.analyze($("mz").value, SW.parse($("pk").value), $("aud").value, hold);
+    v.className = "verdict" + (r.findings.length ? " flag" : "");
+    v.textContent = r.findings.length ? `▲ Class signal: ${r.findings.map(f => f.cls).join(", ")}` : "No signal found";
+    const sub = document.createElement("small");
+    sub.textContent = !r.findings.length ? "This does not mean the sample is safe." : r.findings[0].ions && r.findings[0].similar ? "Two independent methods agree. Send for confirmation." : "One method only, so false alarms are more likely. Send for confirmation.";
+    v.appendChild(sub);
+    for (const f of r.findings) {
+      const h = document.createElement("h3"); h.textContent = `Evidence for ${f.cls}`; box.appendChild(h);
+      const ul = document.createElement("ul");
+      [...f.evidence, ...f.neighbours.map(n => `resembles ${n.r.name}, score ${n.score.toFixed(3)}, ${n.n} peaks (${n.r.id}, ${n.r.license})`)].forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+    $("alert").textContent = r.alert; plot(r.spectrum, r.nearest);
+    const same = $("pk").value.trim() === current.peaks.trim() && $("mz").value.trim() === current.precursor;
+    announce({name: same ? current.title : "Your spectrum", precursor: $("mz").value, peaks: $("pk").value, holdOut: hold, audience: $("aud").value});
+  } catch (e) {
+    v.className = "verdict"; v.textContent = e.message; $("alert").textContent = ""; $("plot").textContent = ""; $("reflegend").hidden = true;
+    announce(null);
+  }
+}
+const B = D.bench, pct = r => `${(r.rate * 100).toFixed(r.rate < .02 ? 2 : 0)}%  (${r.hits.toLocaleString("en")} of ${r.n.toLocaleString("en")})`;
+[["Diagnostic ions", "rules"], ["Spectral similarity", "similarity"], ["Either method", "either"], ["Both methods agree", "both"]].forEach(([label, k]) => {
+  const tr = $("bench").insertRow(); [label, pct(B.fentanyl_detection[k]), pct(B.false_flags_fentanyl[k])].forEach(t => tr.insertCell().textContent = t);
+});
+$("npos").textContent = B.fentanyl_detection.either.n; $("ncomp").textContent = B.test_compounds.fentanyl; $("nneg").textContent = B.false_flags_fentanyl.either.n.toLocaleString("en");
+$("disc").textContent = D.disclaimer + " Reference spectra come from MassBank under CC BY and CC BY-SA licences.";
+$("ex").addEventListener("change", load);
+["go", "aud", "ho"].forEach(id => $(id).addEventListener(id === "go" ? "click" : "change", run));
+load();
+})();
+</script>
+<script id="analyst">
+__ANALYST__</script>
+<script>
+__ANALYST_UI__</script>

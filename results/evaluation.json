@@ -1,0 +1,198 @@
+{
+  "split": "test half",
+  "test_compounds": {
+    "other": 3245,
+    "fentanyl": 8
+  },
+  "fentanyl_detection": {
+    "rules": {
+      "hits": 59,
+      "n": 136,
+      "rate": 0.4338,
+      "ci95": [
+        0.3535,
+        0.5178
+      ]
+    },
+    "similarity": {
+      "hits": 91,
+      "n": 136,
+      "rate": 0.6691,
+      "ci95": [
+        0.5863,
+        0.7426
+      ]
+    },
+    "either": {
+      "hits": 96,
+      "n": 136,
+      "rate": 0.7059,
+      "ci95": [
+        0.6245,
+        0.776
+      ]
+    },
+    "both": {
+      "hits": 54,
+      "n": 136,
+      "rate": 0.3971,
+      "ci95": [
+        0.3187,
+        0.481
+      ]
+    }
+  },
+  "false_flags_fentanyl": {
+    "rules": {
+      "hits": 57,
+      "n": 33062,
+      "rate": 0.0017,
+      "ci95": [
+        0.0013,
+        0.0022
+      ]
+    },
+    "similarity": {
+      "hits": 297,
+      "n": 33062,
+      "rate": 0.009,
+      "ci95": [
+        0.008,
+        0.0101
+      ]
+    },
+    "either": {
+      "hits": 354,
+      "n": 33062,
+      "rate": 0.0107,
+      "ci95": [
+        0.0097,
+        0.0119
+      ]
+    },
+    "both": {
+      "hits": 0,
+      "n": 33062,
+      "rate": 0.0,
+      "ci95": [
+        0,
+        0.0001
+      ]
+    }
+  },
+  "false_flags_fentanyl_mz300_500": {
+    "hits": 155,
+    "n": 12067,
+    "rate": 0.0128,
+    "ci95": [
+      0.011,
+      0.015
+    ]
+  },
+  "false_flags_nitazene_rule": {
+    "hits": 177,
+    "n": 33062,
+    "rate": 0.0054,
+    "ci95": [
+      0.0046,
+      0.0062
+    ]
+  },
+  "false_flags_orphine_rule": {
+    "hits": 0,
+    "n": 33062,
+    "rate": 0.0,
+    "ci95": [
+      0,
+      0.0001
+    ]
+  },
+  "per_compound_either": {
+    "3-Methylthiofentanyl": {
+      "hits": 14,
+      "n": 16
+    },
+    "Acetylfentanyl": {
+      "hits": 15,
+      "n": 16
+    },
+    "Acrylfentanyl": {
+      "hits": 15,
+      "n": 16
+    },
+    "Alfentanil": {
+      "hits": 3,
+      "n": 21
+    },
+    "Carfentanil": {
+      "hits": 16,
+      "n": 16
+    },
+    "Fentanyl": {
+      "hits": 23,
+      "n": 30
+    },
+    "Sufentanil": {
+      "hits": 4,
+      "n": 5
+    },
+    "alpha-Methylfentanyl": {
+      "hits": 6,
+      "n": 16
+    }
+  },
+  "commonest_false_flags": [
+    [
+      "Prallethrin",
+      14
+    ],
+    [
+      "Nylidrin",
+      12
+    ],
+    [
+      "2,6-Xylidine",
+      10
+    ],
+    [
+      "3-Cyclohexyl-1,1-dibenzylurea",
+      9
+    ],
+    [
+      "Norfentanyl",
+      9
+    ],
+    [
+      "Metazachlor",
+      8
+    ],
+    [
+      "Ramipril",
+      8
+    ],
+    [
+      "4-Aminoazobenzene",
+      7
+    ],
+    [
+      "Benzenesulfonamide",
+      7
+    ],
+    [
+      "Dienogest Impurity G",
+      6
+    ]
+  ],
+  "nitazene_table_consistency": {
+    "matched": 20,
+    "n": 25,
+    "missed": [
+      "N-Desethyl Etonitazene",
+      "Etodesnitazene",
+      "5-Methyl Etodesnitazene",
+      "Methylenedioxynitazene",
+      "Fluetonitazene"
+    ],
+    "independent": false
+  }
+}

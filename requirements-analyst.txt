@@ -1,0 +1,4 @@
+# AI analyst: pip install -r requirements.txt -r requirements-analyst.txt
+openai>=3.60,<4
+streamlit>=1.67,<2
+matplotlib>=3.8

@@ -1,0 +1,237 @@
+{
+ "source": "https://www.cfsre.org/images/toolkits/NPS_Discovery_Datasheet_Nitazene_Analogues.pdf",
+ "note": "HRMS fragment ions as listed (datasheet dated December 2025). No intensities are published.",
+ "compounds": [
+  {
+   "name": "Metonitazene",
+   "mh": 383.2078,
+   "ions": [
+    264.1203,
+    121.0624,
+    100.1105,
+    72.0797
+   ]
+  },
+  {
+   "name": "Etonitazene",
+   "mh": 397.2234,
+   "ions": [
+    159.1168,
+    135.0804,
+    100.1116,
+    72.0809
+   ]
+  },
+  {
+   "name": "Isotonitazene",
+   "mh": 411.2391,
+   "ions": [
+    107.0486,
+    100.1109,
+    72.0809
+   ]
+  },
+  {
+   "name": "Protonitazene",
+   "mh": 411.2391,
+   "ions": [
+    107.0496,
+    100.112,
+    72.081
+   ]
+  },
+  {
+   "name": "Butonitazene",
+   "mh": 425.2547,
+   "ions": [
+    163.1104,
+    107.047,
+    100.1117,
+    44.0486
+   ]
+  },
+  {
+   "name": "N-Desethyl Metonitazene",
+   "mh": 355.1765,
+   "ions": [
+    284.1038,
+    238.1106,
+    121.0647,
+    72.0803
+   ]
+  },
+  {
+   "name": "N-Desethyl Etonitazene",
+   "mh": 369.1921,
+   "ions": [
+    298.1195,
+    176.0454,
+    129.0545,
+    72.0807
+   ]
+  },
+  {
+   "name": "N-Desethyl Isotonitazene",
+   "mh": 383.2078,
+   "ions": [
+    312.1375,
+    107.0494,
+    72.0808,
+    44.0491
+   ]
+  },
+  {
+   "name": "N-Desethyl Protonitazene",
+   "mh": 383.2078,
+   "ions": [
+    312.1375,
+    107.0494,
+    72.0802,
+    59.0475
+   ]
+  },
+  {
+   "name": "N-Pyrrolidino Metonitazene",
+   "mh": 381.1921,
+   "ions": [
+    121.0649,
+    98.0966,
+    56.0497
+   ]
+  },
+  {
+   "name": "N-Pyrrolidino Etonitazene",
+   "mh": 395.2078,
+   "ions": [
+    135.08,
+    107.0508,
+    98.0958,
+    56.0493
+   ]
+  },
+  {
+   "name": "N-Pyrrolidino Isotonitazene",
+   "mh": 409.2234,
+   "ions": [
+    107.0516,
+    98.0968,
+    46.0657
+   ]
+  },
+  {
+   "name": "N-Pyrrolidino Protonitazene",
+   "mh": 409.2234,
+   "ions": [
+    107.0516,
+    98.0956,
+    46.0657
+   ]
+  },
+  {
+   "name": "Metodesnitazene",
+   "mh": 338.2227,
+   "ions": [
+    121.064,
+    100.1113,
+    72.0806
+   ]
+  },
+  {
+   "name": "Etodesnitazene",
+   "mh": 352.2383,
+   "ions": [
+    100.1129,
+    72.0831
+   ]
+  },
+  {
+   "name": "5-Methyl Etodesnitazene",
+   "mh": 366.254,
+   "ions": [
+    100.1116,
+    72.0808
+   ]
+  },
+  {
+   "name": "5-Amino Isotonitazene",
+   "mh": 381.2649,
+   "ions": [
+    149.0591,
+    107.0483,
+    100.1127,
+    72.0808
+   ]
+  },
+  {
+   "name": "5-Cyano Isotodesnitazene",
+   "mh": 391.2492,
+   "ions": [
+    107.0491,
+    100.1121
+   ]
+  },
+  {
+   "name": "Flunitazene",
+   "mh": 371.1878,
+   "ions": [
+    109.0435,
+    100.111,
+    72.08
+   ]
+  },
+  {
+   "name": "Clonitazene",
+   "mh": 387.1582,
+   "ions": [
+    125.014,
+    100.1112,
+    72.0799
+   ]
+  },
+  {
+   "name": "Methylenedioxynitazene",
+   "mh": 397.187,
+   "ions": [
+    135.0443,
+    100.1121,
+    72.0809
+   ]
+  },
+  {
+   "name": "N-Piperidinyl Etonitazene",
+   "mh": 409.2234,
+   "ions": [
+    135.0821,
+    112.1112,
+    107.0496
+   ]
+  },
+  {
+   "name": "N-Pyrrolidino Fluetonitazene",
+   "mh": 413.1983,
+   "ions": [
+    107.0491,
+    98.0964
+   ]
+  },
+  {
+   "name": "Fluetonitazene",
+   "mh": 415.214,
+   "ions": [
+    153.0714,
+    100.1119,
+    72.0812,
+    44.0499
+   ]
+  },
+  {
+   "name": "N-Pyrrolidino Ethylene Isotonitazene",
+   "mh": 423.2391,
+   "ions": [
+    107.0488,
+    98.0959,
+    69.0699
+   ]
+  }
+ ]
+}
