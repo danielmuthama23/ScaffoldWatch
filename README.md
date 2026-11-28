@@ -9,9 +9,13 @@
 [![Tests](https://img.shields.io/badge/Tests-pytest-0A9EDC?logo=pytest&logoColor=white)](https://pytest.org/)
 [![License](https://img.shields.io/badge/License-Research%20prototype-lightgrey)](#license-and-citation)
 
-**ScaffoldWatch is a research prototype that screens high-resolution tandem mass spectrometry (MS/MS) data for evidence associated with fentanyl-, nitazene-, and orphine-class compounds.**
+**ScaffoldWatch is a research prototype that transforms high-resolution tandem mass spectrometry (MS/MS) peak lists into transparent, safety-focused triage information.**
 
-[Offline browser demo](#-offline-browser-demo) · [Python quick start](#-python-quick-start) · [AI analyst](#-ai-analyst) · [Benchmark results](#-benchmark-results) · [MCP integration](#-mcp-integration)
+The project examines a precursor mass and its fragment ions, compares the resulting spectrum with reference signatures and known compounds, and reports whether evidence supports possible fentanyl-, nitazene-, or orphine-class exposure. It is designed to make expert review faster and more structured—not to replace laboratory confirmation.
+
+ScaffoldWatch separates deterministic screening from optional AI-assisted explanation. Its core rule and similarity calculations determine the analytical result, while the analyst interface provides searchable documentation, tables, charts, and plain-language follow-up. It can be used through a browser, a Python command-line interface, a Streamlit application, or compatible MCP clients.
+
+[Live analyst walkthrough](#-live-streamlit-analyst) · [Offline browser demo](#-offline-browser-demo) · [Python quick start](#-python-quick-start) · [AI analyst](#-ai-analyst) · [Benchmark results](#-benchmark-results) · [MCP integration](#-mcp-integration)
 
 </div>
 
@@ -22,14 +26,14 @@
 
 ScaffoldWatch combines complementary screening signals:
 
-- **Diagnostic-ion rules** for characteristic product-ion patterns.
-- **Spectral similarity** against reference MS/MS spectra.
-- **Class interpretation** for known fentanyl, nitazene, and orphine structures.
-- **US scheduling lookup** for a limited, dated reference table.
-- **An optional AI analyst** for grounded summaries, tables, charts, and follow-up questions.
-- **A browser-only offline demo** that performs the core screening workflow without installing Python or connecting to an AI service.
+- **Diagnostic-ion rules** identify characteristic product-ion and neutral-loss patterns.
+- **Spectral similarity** compares the unknown peak list with reference MS/MS spectra.
+- **Class interpretation** provides supporting context for known fentanyl, nitazene, and orphine structures.
+- **US scheduling lookup** offers a limited, dated reference for contextual information only.
+- **An optional AI analyst** generates grounded summaries, tables, charts, and follow-up explanations.
+- **A browser-only offline demo** demonstrates the workflow without Python or external AI services.
 
-The screening engine remains the source of the verdict. The AI interface cannot change, approve, or override the analytical result.
+The screening engine remains the source of the analytical verdict. The AI interface cannot change, approve, or override the result. Every result should be reviewed alongside chain-of-custody documentation, instrument quality controls, matrix context, and an accredited laboratory confirmation method.
 
 ## Key features
 
@@ -144,6 +148,51 @@ python -m scaffoldwatch structure "CC1=CC=C(C=C1)C(=O)N"
 ```
 
 The scheduling and structure lookups are supporting aids only, not legal or clinical determinations.
+
+## 📸 Live Streamlit analyst
+
+The live interface combines the deterministic screening result with interactive charts and downloadable evidence tables. The same measured Carfentanil example can be selected from the sidebar, reviewed in the **Screening result** tab, and then explored with follow-up questions.
+
+### 1. Screen the sample
+
+Select **Carfentanil (measured)** from the example menu, confirm its precursor mass, and press **Screen spectrum**. The interface reports the overall class signal, precursor mass, peak count, and the number of classes flagged.
+
+<p align="center">
+  <img src="docs/screenshots/analyst-screening.png" alt="ScaffoldWatch Streamlit screening result for a measured Carfentanil spectrum" width="96%">
+</p>
+
+The primary result identifies agreement between the diagnostic-ion rule and spectral similarity. The table then separates the result by class, so each drug-family conclusion is visible rather than hidden inside a single label.
+
+### 2. Compare reference similarity
+
+Open **Further analysis** or ask **Chart how close it is to each reference**. ScaffoldWatch ranks reference compounds and renders an interactive horizontal bar chart with similarity scores.
+
+<p align="center">
+  <img src="docs/screenshots/analyst-similarity.png" alt="ScaffoldWatch reference similarity chart and ranked compounds" width="96%">
+</p>
+
+The chart is useful for explaining why a result is strong or uncertain. It also exposes competing reference matches, rather than presenting only the highest-scoring compound.
+
+### 3. Review detailed evidence tables
+
+The analyst expands the result into traceable tables for signature checks, reference similarity, and the strongest peaks used. Each table can be downloaded as CSV from the interface.
+
+<p align="center">
+  <img src="docs/screenshots/analyst-detailed-tables.png" alt="ScaffoldWatch detailed signature and peak tables" width="96%">
+</p>
+
+Important values include the measured m/z, relative intensity, neutral-loss or fragment assignment, similarity threshold, matched peak count, and reference accession. These details support expert review but do not constitute compound confirmation.
+
+### 4. Ask grounded follow-up questions
+
+The interface also provides prompt shortcuts such as:
+
+- **Why was this sample flagged or not?**
+- **Chart how close it is to each reference.**
+- **How reliable is this result? Show a table.**
+- **What should I do next?**
+
+When AI mode is unavailable or disabled, the same questions receive an offline answer generated from the recorded result and project documentation. The interface clearly labels the response mode and never presents offline text as live AI analysis.
 
 ## 🌐 Offline browser demo
 
